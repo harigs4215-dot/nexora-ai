@@ -706,6 +706,37 @@ Make the email ready for review and editing.
   message("AI email draft created!");
 }
 
+function updateDashboard() {
+  $("dashLeads").textContent = leads.length;
+  $("dashContent").textContent = counts.content;
+  $("dashSupport").textContent = counts.support;
+
+  $("analyticsLeads").textContent = leads.length;
+  $("analyticsContent").textContent = counts.content;
+  $("analyticsSupport").textContent = counts.support;
+  $("analyticsEmail").textContent = counts.email;
+
+  $("recentTable").replaceChildren();
+
+  leads.slice(-5).reverse().forEach(lead => {
+    const row = document.createElement("tr");
+
+    [lead.name, lead.email, lead.status].forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+
+    $("recentTable").appendChild(row);
+  });
+
+  $("activityOutput").textContent =
+    "Total Leads: " + leads.length +
+    "\nContent Drafts: " + counts.content +
+    "\nSupport Drafts: " + counts.support +
+    "\nEmail Drafts: " + counts.email;
+  }
+  
 // COPY OUTPUT
 function copyOutput(id) {
   const text = $(id).textContent;
