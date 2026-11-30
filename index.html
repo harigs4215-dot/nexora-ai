@@ -1,91 +1,146 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="NEXORA AI - All-in-One Business Automation Platform">
-<title>NEXORA AI | Business Automation</title>
+<meta name="description" content="NEXORA AI - Business Automation Platform">
+<title>NEXORA AI | Platform 2.0</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080e1c;color:#eef3ff;font-family:Arial,sans-serif}
-header{padding:17px 5%;background:#101a2e;border-bottom:1px solid #263957;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;color:#79aaff}
-.status{font-size:11px;color:#72e5b0}
-main{max-width:1150px;margin:auto;padding:25px 18px}
-h1{font-size:29px}
-h2{font-size:19px}
-.sub,.note{color:#9baac3;line-height:1.6;font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
-.card,.panel{background:#121e34;border:1px solid #263957;border-radius:13px;padding:18px}
-.card strong{display:block;font-size:23px;color:#83adff;margin-bottom:7px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
-nav button{background:#192943;color:#cbd8f0}
-button{border:0;border-radius:8px;padding:12px 16px;background:#367bfa;color:white;font-weight:bold;cursor:pointer}
-button:hover{opacity:.85}
-nav button.active{background:#367bfa;color:white}
-.panel{margin-bottom:15px}
+body{margin:0;background:#080e1c;color:#edf3ff;font-family:Arial,sans-serif}
+header{height:68px;background:#101a2e;border-bottom:1px solid #263957;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:bold;color:#80adff}
+.status{font-size:11px;color:#70e5b0}
+.layout{display:flex;min-height:calc(100vh - 68px)}
+aside{width:225px;background:#101a2e;border-right:1px solid #263957;padding:20px 12px;flex-shrink:0}
+.navtitle{font-size:10px;color:#778aa9;padding:12px 10px 7px;letter-spacing:1px}
+nav button{display:block;width:100%;text-align:left;background:transparent;color:#b9c9e4;padding:12px;margin:3px 0}
+nav button.active{background:#23477e;color:white}
+nav button:hover{background:#1b3151}
+main{width:100%;max-width:1250px;margin:auto;padding:28px 24px}
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:18px}
+.sub,.note{color:#9baac3;font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.card,.panel{background:#121e34;border:1px solid #263957;border-radius:12px;padding:18px}
+.card strong{display:block;font-size:26px;color:#83adff;margin-bottom:7px}
+.panel{margin-bottom:16px}
+.page{display:none}
+.page.active{display:block}
+button{border:0;border-radius:8px;padding:11px 15px;background:#367bfa;color:white;font-weight:bold;cursor:pointer}
+button:hover{opacity:.86}
 label{display:block;margin:14px 0 7px;font-size:13px;color:#c5d2e8}
 input,select,textarea{width:100%;padding:12px;background:#091326;color:white;border:1px solid #354969;border-radius:8px;font-size:14px}
-textarea{min-height:105px;resize:vertical}
+textarea{min-height:100px;resize:vertical}
 .action{width:100%;margin-top:15px}
 .output{background:#091326;border:1px solid #354969;padding:15px;border-radius:8px;white-space:pre-wrap;line-height:1.7;min-height:100px;overflow-wrap:anywhere}
 .actions{display:flex;gap:8px;margin-top:10px}
 .actions button{flex:1}
 .secondary{background:#263b5e}
-.tool{display:none}
-.tool.active{display:block}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:11px;text-align:left;border-bottom:1px solid #354969}
+.danger{background:#a33b50}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:570px}
+td,th{padding:12px;text-align:left;border-bottom:1px solid #354969}
+th{color:#a9c3ed}
 .small{font-size:11px;color:#9baac3}
-.delete{background:#a33b50;padding:7px}
+.tablewrap{overflow-x:auto}
+.badge{background:#213b60;padding:5px 8px;border-radius:5px;font-size:11px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.quick button{text-align:left;padding:16px;background:#192b49}
+#message{min-height:20px;color:#70e5b0}
 footer{text-align:center;padding:25px;color:#8391aa;font-size:12px}
-@media(max-width:650px){
-.stats{grid-template-columns:1fr}
-header{padding:15px}
-h1{font-size:25px}
+@media(max-width:750px){
+.layout{display:block}
+aside{width:100%;padding:8px;border-right:0;border-bottom:1px solid #263957}
+nav{display:flex;overflow-x:auto;gap:5px}
+.navtitle{display:none}
+nav button{white-space:nowrap;width:auto;flex-shrink:0;margin:3px}
 main{padding:20px 13px}
-table{font-size:11px}
-td,th{padding:7px}
+.grid{grid-template-columns:repeat(2,1fr);gap:9px}
+.card{padding:13px}
+.card strong{font-size:22px}
+h1{font-size:23px}
+header{padding:0 14px}
+.quick{grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
 
 <header>
 <div class="logo">NEXORA AI</div>
-<div class="status">● STARTER VERSION 2.0</div>
+<div class="status">● PLATFORM 2.0</div>
 </header>
 
-<main>
-<h1>Welcome to NEXORA AI</h1>
-<p class="sub">Your all-in-one business automation workspace.</p>
+<div class="layout">
 
-<div class="stats">
-<div class="card"><strong>05</strong><span class="small">Business Tools</span></div>
+<aside>
+<div class="navtitle">WORKSPACE</div>
+<nav>
+<button class="active" data-page="dashboard">▦ Dashboard</button>
+<button data-page="content">✦ Content Studio</button>
+<button data-page="support">◈ Customer Support</button>
+<button data-page="leads">♙ Lead Manager</button>
+<button data-page="email">✉ Email Assistant</button>
+<button data-page="analytics">▤ Analytics</button>
+</nav>
+<div class="navtitle">MANAGEMENT</div>
+<nav>
+<button data-page="settings">⚙ Settings</button>
+</nav>
+</aside>
+
+<main>
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+<h1>Business Dashboard</h1>
+<p class="sub">Welcome to your NEXORA AI business workspace.</p>
+
+<div class="grid">
+<div class="card"><strong id="dashLeads">0</strong><span class="small">Total Leads</span></div>
+<div class="card"><strong id="dashContent">0</strong><span class="small">Content Drafts</span></div>
+<div class="card"><strong id="dashSupport">0</strong><span class="small">Support Drafts</span></div>
 <div class="card"><strong>24/7</strong><span class="small">Workspace Access</span></div>
-<div class="card"><strong id="leadCount">0</strong><span class="small">Saved Demo Leads</span></div>
 </div>
 
-<nav>
-<button class="active" data-page="content">Content Studio</button>
-<button data-page="support">Customer Support</button>
-<button data-page="leads">Lead Manager</button>
-<button data-page="email">Email Assistant</button>
-<button data-page="analytics">Analytics</button>
-</nav>
+<div class="panel">
+<h2>Quick Actions</h2>
+<div class="quick">
+<button onclick="showPage('content')">✦ Create Business Content →</button>
+<button onclick="showPage('support')">◈ Generate Customer Reply →</button>
+<button onclick="showPage('leads')">♙ Manage Business Leads →</button>
+<button onclick="showPage('email')">✉ Create Professional Email →</button>
+</div>
+</div>
+
+<div class="panel">
+<h2>Recent Leads</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Customer</th><th>Email</th><th>Status</th></tr></thead>
+<tbody id="recentTable"></tbody>
+</table>
+</div>
+<p class="note">Information is stored locally in this browser.</p>
+</div>
+</section>
 
 <!-- CONTENT STUDIO -->
-<section class="tool active" id="content">
-<div class="panel">
-<h2>AI Content Studio</h2>
+<section class="page" id="content">
+<h1>AI Content Studio</h1>
 <p class="sub">Create professional business content drafts.</p>
 
+<div class="panel">
 <label>Content Type</label>
 <select id="contentType">
 <option value="business">Business Description</option>
 <option value="product">Product Description</option>
 <option value="social">Social Media Caption</option>
 <option value="email">Business Introduction</option>
+<option value="ad">Advertisement Copy</option>
 </select>
 
 <label>Business / Product Name</label>
@@ -96,6 +151,7 @@ td,th{padding:7px}
 
 <button class="action" onclick="makeContent()">Generate Draft →</button>
 </div>
+
 <div class="panel">
 <h2>Generated Content</h2>
 <div class="output" id="contentOutput">Your content will appear here.</div>
@@ -106,12 +162,12 @@ td,th{padding:7px}
 </div>
 </section>
 
-<!-- CUSTOMER SUPPORT -->
-<section class="tool" id="support">
-<div class="panel">
-<h2>Customer Support Assistant</h2>
-<p class="sub">Create professional responses to customer inquiries.</p>
+<!-- SUPPORT -->
+<section class="page" id="support">
+<h1>Customer Support Assistant</h1>
+<p class="sub">Prepare professional customer service responses.</p>
 
+<div class="panel">
 <label>Customer Name</label>
 <input id="customerName" placeholder="Customer name">
 
@@ -131,6 +187,7 @@ td,th{padding:7px}
 
 <button class="action" onclick="makeSupport()">Generate Reply →</button>
 </div>
+
 <div class="panel">
 <h2>Customer Reply</h2>
 <div class="output" id="supportOutput">Your reply will appear here.</div>
@@ -138,12 +195,13 @@ td,th{padding:7px}
 </div>
 </section>
 
-<!-- LEAD MANAGER -->
-<section class="tool" id="leads">
-<div class="panel">
-<h2>Lead Management</h2>
-<p class="sub">Save and manage sample customer inquiries.</p>
+<!-- LEADS -->
+<section class="page" id="leads">
+<h1>Lead Management</h1>
+<p class="sub">Organize customer inquiries and track their status.</p>
 
+<div class="panel">
+<h2>Add New Lead</h2>
 <label>Customer Name</label>
 <input id="leadName" placeholder="Customer name">
 
@@ -151,32 +209,37 @@ td,th{padding:7px}
 <input id="leadEmail" type="email" placeholder="customer@example.com">
 
 <label>Requirement</label>
-<input id="leadRequirement" placeholder="What does the customer need?">
+<input id="leadRequirement" placeholder="Customer requirement">
 
 <button class="action" onclick="addLead()">Add Lead +</button>
 </div>
+
 <div class="panel">
-<h2>Saved Leads</h2>
-<div style="overflow-x:auto">
+<h2>Customer Database</h2>
+<input id="leadSearch" placeholder="Search customer..." oninput="renderLeads()">
+<div class="tablewrap">
 <table>
-<thead><tr><th>Name</th><th>Email</th><th>Requirement</th><th>Action</th></tr></thead>
+<thead>
+<tr><th>Name</th><th>Email</th><th>Requirement</th><th>Status</th><th>Action</th></tr>
+</thead>
 <tbody id="leadTable"></tbody>
 </table>
 </div>
-<p class="note">Demo data is saved in this browser only.</p>
+<p class="note">Demo CRM: records are stored in this browser only.</p>
 </div>
 </section>
 
-<!-- EMAIL ASSISTANT -->
-<section class="tool" id="email">
-<div class="panel">
-<h2>Professional Email Assistant</h2>
+<!-- EMAIL -->
+<section class="page" id="email">
+<h1>Professional Email Assistant</h1>
+<p class="sub">Prepare professional business emails.</p>
 
+<div class="panel">
 <label>Recipient Name</label>
-<input id="recipient" placeholder="Enter recipient name">
+<input id="recipient" placeholder="Recipient name">
 
 <label>Your Business Name</label>
-<input id="sender" placeholder="Enter business name">
+<input id="sender" placeholder="Business name">
 
 <label>Email Purpose</label>
 <select id="emailPurpose">
@@ -187,10 +250,11 @@ td,th{padding:7px}
 </select>
 
 <label>Additional Details</label>
-<textarea id="emailDetails" placeholder="Explain what you want to communicate..."></textarea>
+<textarea id="emailDetails" placeholder="What do you want to communicate?"></textarea>
 
 <button class="action" onclick="makeEmail()">Generate Email →</button>
 </div>
+
 <div class="panel">
 <h2>Email Draft</h2>
 <div class="output" id="emailOutput">Your email will appear here.</div>
@@ -202,61 +266,167 @@ td,th{padding:7px}
 </section>
 
 <!-- ANALYTICS -->
-<section class="tool" id="analytics">
-<div class="panel">
-<h2>Business Analytics</h2>
-<p class="sub">Basic activity statistics for this browser.</p>
-<div class="stats">
+<section class="page" id="analytics">
+<h1>Business Analytics</h1>
+<p class="sub">View your local workspace activity.</p>
+
+<div class="grid">
 <div class="card"><strong id="analyticsLeads">0</strong><span class="small">Total Leads</span></div>
-<div class="card"><strong id="contentCount">0</strong><span class="small">Content Drafts</span></div>
-<div class="card"><strong id="supportCount">0</strong><span class="small">Support Drafts</span></div>
+<div class="card"><strong id="analyticsContent">0</strong><span class="small">Content Drafts</span></div>
+<div class="card"><strong id="analyticsSupport">0</strong><span class="small">Support Drafts</span></div>
+<div class="card"><strong id="analyticsEmail">0</strong><span class="small">Email Drafts</span></div>
 </div>
-<p class="note">These are local demo activity counts, not actual business revenue or performance metrics.</p>
+
+<div class="panel">
+<h2>Workspace Activity</h2>
+<p class="sub">Your current browser session statistics.</p>
+<div id="activityOutput" class="output"></div>
+<p class="note">These are local activity counts, not verified revenue, customer conversions or business performance.</p>
 </div>
 </section>
 
-<p class="note" id="message" aria-live="polite"></p>
-</main>
+<!-- SETTINGS -->
+<section class="page" id="settings">
+<h1>Platform Settings</h1>
+<p class="sub">NEXORA AI configuration and information.</p>
 
-<footer>NEXORA AI © 2026 | Business Automation Platform</footer>
+<div class="panel">
+<h2>Platform Information</h2>
+<p>Product: NEXORA AI</p>
+<p>Version: 2.0</p>
+<p>Category: Business Automation</p>
+<p>Interface: Responsive Web Application</p>
+<p>Storage: Browser Local Storage</p>
+</div>
+
+<div class="panel">
+<h2>AI Integration</h2>
+<p class="note">The current generators use predefined JavaScript templates. A genuine AI API is not connected yet.</p>
+<span class="badge">AI API: Not Connected</span>
+</div>
+
+<div class="panel">
+<h2>Data Management</h2>
+<p class="note">Export your demo leads before clearing browser data.</p>
+<button onclick="exportLeads()">Export Leads CSV</button>
+<button class="danger" onclick="clearData()">Clear All Demo Data</button>
+</div>
+</section>
+
+<p id="message" aria-live="polite"></p>
+
+</main>
+</div>
+
+<footer>NEXORA AI © 2026 | Business Automation Platform 2.0</footer>
 
 <script>
 const $ = id => document.getElementById(id);
 
 let leads = JSON.parse(localStorage.getItem("nexoraLeads") || "[]");
-let counts = JSON.parse(localStorage.getItem("nexoraCounts") || '{"content":0,"support":0}');
+let counts = JSON.parse(localStorage.getItem("nexoraCounts") ||
+'{"content":0,"support":0,"email":0}');
 
-function saveCounts(){
+counts.email = counts.email || 0;
+
+// Support older lead records
+leads = leads.map(l => ({
+...l,
+status:l.status || "New"
+}));
+
+function saveData(){
+localStorage.setItem("nexoraLeads",JSON.stringify(leads));
 localStorage.setItem("nexoraCounts",JSON.stringify(counts));
+}
+
+function showPage(page){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
+$(page).classList.add("active");
+
+const button=document.querySelector(`nav button[data-page="${page}"]`);
+if(button) button.classList.add("active");
+
+updateDashboard();
+window.scrollTo(0,0);
 }
 
 document.querySelectorAll("nav button").forEach(btn=>{
 btn.addEventListener("click",()=>{
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-document.querySelectorAll(".tool").forEach(p=>p.classList.remove("active"));
-btn.classList.add("active");
-$(btn.dataset.page).classList.add("active");
-updateDashboard();
+showPage(btn.dataset.page);
 });
 });
+
+function message(text){
+$("message").textContent=text;
+}
 
 function makeContent(){
 let name=$("contentName").value.trim();
 let topic=$("contentTopic").value.trim();
 let type=$("contentType").value;
-if(!name||!topic){$("message").textContent="Please complete all fields.";return;}
 
-let result={
-business:`ABOUT ${name.toUpperCase()}\n\n${name} focuses on ${topic}.\n\nOur mission is to provide reliable solutions, quality services and meaningful customer experiences. We value innovation, professionalism and customer satisfaction.`,
-product:`PRODUCT DESCRIPTION: ${name}\n\n${topic}\n\nDiscover a product designed to bring convenience, quality and value to your needs. Contact our team to learn more.`,
-social:`✨ Discover ${name}!\n\n${topic}\n\nQuality, innovation and value come together. Discover more today!\n\n#Business #Innovation #NEXORAAI`,
-email:`BUSINESS INTRODUCTION\n\nDear Team,\n\nI would like to introduce ${name}.\n\n${topic}\n\nWe would appreciate the opportunity to connect and explore potential collaboration.\n\nBest regards,\n${name}`
-}[type];
+if(!name||!topic){
+message("Please complete all fields.");
+return;
+}
 
-$("contentOutput").textContent=result;
+const templates={
+business:`ABOUT ${name.toUpperCase()}
+
+${name} focuses on ${topic}.
+
+Our mission is to provide reliable solutions, quality services and meaningful customer experiences.
+
+We value innovation, professionalism and customer satisfaction.`,
+
+product:`PRODUCT DESCRIPTION: ${name}
+
+${topic}
+
+Discover a product designed to bring convenience, quality and value to your needs.
+
+Contact our team to learn more.`,
+
+social:`✨ Discover ${name}!
+
+${topic}
+
+Quality, innovation and value come together.
+
+Discover more today!
+
+#Business #Innovation #NEXORAAI`,
+
+email:`BUSINESS INTRODUCTION
+
+Dear Team,
+
+I would like to introduce ${name}.
+
+${topic}
+
+We would appreciate the opportunity to connect and explore potential collaboration.
+
+Best regards,
+${name}`,
+
+ad:`DISCOVER ${name.toUpperCase()}!
+
+${topic}
+
+Explore our solutions and discover how we can help your business.
+
+Contact us today!`
+};
+
+$("contentOutput").textContent=templates[type];
+
 counts.content++;
-saveCounts();
-$("message").textContent="Draft created. Please review before publishing.";
+saveData();
+message("Draft created. Review before publishing.");
 updateDashboard();
 }
 
@@ -265,21 +435,34 @@ let name=$("customerName").value.trim();
 let business=$("supportBusiness").value.trim();
 let query=$("customerQuery").value.trim();
 let type=$("supportType").value;
-if(!name||!business||!query){$("message").textContent="Complete all customer fields.";return;}
 
-let opening={
+if(!name||!business||!query){
+message("Complete all customer fields.");
+return;
+}
+
+const opening={
 general:"Thank you for contacting us.",
 order:"Thank you for your order inquiry.",
 complaint:"We are sorry to hear about your experience.",
 thanks:"Thank you for your kind message."
-}[type];
+};
 
 $("supportOutput").textContent=
-`Hello ${name},\n\n${opening}\n\nRegarding your message: "${query}"\n\nOur ${business} team will review your inquiry and follow up with the appropriate information.\n\nBest regards,\n${business} Support Team`;
+`Hello ${name},
+
+${opening[type]}
+
+Regarding your message: "${query}"
+
+Our ${business} team will review your inquiry and follow up with the appropriate information.
+
+Best regards,
+${business} Support Team`;
 
 counts.support++;
-saveCounts();
-$("message").textContent="Support draft created. Please verify details before sending.";
+saveData();
+message("Support draft created. Review before sending.");
 updateDashboard();
 }
 
@@ -289,45 +472,85 @@ let email=$("leadEmail").value.trim();
 let requirement=$("leadRequirement").value.trim();
 
 if(!name||!email||!requirement||!$("leadEmail").checkValidity()){
-$("message").textContent="Enter a valid name, email and requirement.";
+message("Enter a valid name, email and requirement.");
 return;
 }
 
-leads.push({name,email,requirement});
-localStorage.setItem("nexoraLeads",JSON.stringify(leads));
+leads.push({
+name,email,requirement,status:"New"
+});
+
+saveData();
 
 $("leadName").value="";
 $("leadEmail").value="";
 $("leadRequirement").value="";
+
 renderLeads();
 updateDashboard();
-$("message").textContent="Demo lead saved successfully.";
+message("Lead saved successfully.");
 }
 
 function deleteLead(index){
+if(!confirm("Delete this lead?"))return;
+
 leads.splice(index,1);
-localStorage.setItem("nexoraLeads",JSON.stringify(leads));
+saveData();
 renderLeads();
 updateDashboard();
+message("Lead deleted.");
+}
+
+function changeStatus(index,value){
+leads[index].status=value;
+saveData();
+renderLeads();
+updateDashboard();
+message("Lead status updated.");
 }
 
 function renderLeads(){
-$("leadTable").innerHTML="";
+const table=$("leadTable");
+table.replaceChildren();
+
+let search=$("leadSearch").value.toLowerCase();
+
 leads.forEach((lead,index)=>{
+if(![lead.name,lead.email,lead.requirement]
+.join(" ").toLowerCase().includes(search))return;
+
 let row=document.createElement("tr");
+
 [lead.name,lead.email,lead.requirement].forEach(value=>{
 let cell=document.createElement("td");
 cell.textContent=value;
 row.appendChild(cell);
 });
+
+let statusCell=document.createElement("td");
+let select=document.createElement("select");
+
+["New","Contacted","Qualified","Converted","Closed"].forEach(status=>{
+let option=document.createElement("option");
+option.value=status;
+option.textContent=status;
+select.appendChild(option);
+});
+
+select.value=lead.status;
+select.addEventListener("change",e=>changeStatus(index,e.target.value));
+statusCell.appendChild(select);
+row.appendChild(statusCell);
+
 let action=document.createElement("td");
-let button=document.createElement("button");
-button.className="delete";
-button.textContent="Delete";
-button.addEventListener("click",()=>deleteLead(index));
-action.appendChild(button);
+let btn=document.createElement("button");
+btn.className="danger";
+btn.textContent="Delete";
+btn.onclick=()=>deleteLead(index);
+action.appendChild(btn);
 row.appendChild(action);
-$("leadTable").appendChild(row);
+
+table.appendChild(row);
 });
 }
 
@@ -336,12 +559,13 @@ let recipient=$("recipient").value.trim();
 let sender=$("sender").value.trim();
 let details=$("emailDetails").value.trim();
 let purpose=$("emailPurpose").value;
+
 if(!recipient||!sender||!details){
-$("message").textContent="Complete all email fields.";
+message("Complete all email fields.");
 return;
 }
 
-let subjects={
+const subjects={
 meeting:"Meeting Request",
 followup:"Follow-up",
 business:"Business Introduction",
@@ -349,54 +573,136 @@ thankyou:"Thank You"
 };
 
 $("emailOutput").textContent=
-`SUBJECT: ${subjects[purpose]} – ${sender}\n\nDear ${recipient},\n\n${details}\n\nThank you for your time and consideration.\n\nBest regards,\n${sender}`;
+`SUBJECT: ${subjects[purpose]} – ${sender}
 
-$("message").textContent="Email draft created. Review before sending.";
+Dear ${recipient},
+
+${details}
+
+Thank you for your time and consideration.
+
+Best regards,
+${sender}`;
+
+counts.email++;
+saveData();
+message("Email draft created. Review before sending.");
+updateDashboard();
 }
 
 function copyOutput(id){
 let text=$(id).textContent;
+
 if(text.includes("will appear here")){
-$("message").textContent="Generate content first.";
+message("Generate content first.");
 return;
 }
+
 if(navigator.clipboard){
 navigator.clipboard.writeText(text).then(()=>{
-$("message").textContent="Copied successfully.";
+message("Copied successfully.");
 }).catch(()=>{
-$("message").textContent="Please select and copy the text manually.";
+message("Copy unavailable. Select and copy manually.");
 });
 }else{
-$("message").textContent="Please select and copy the text manually.";
+message("Select and copy the text manually.");
 }
 }
 
 function downloadOutput(id){
 let text=$(id).textContent;
+
 if(text.includes("will appear here")){
-$("message").textContent="Generate content first.";
+message("Generate content first.");
 return;
 }
+
 let blob=new Blob([text],{type:"text/plain;charset=utf-8"});
 let url=URL.createObjectURL(blob);
 let link=document.createElement("a");
+
 link.href=url;
 link.download="nexora-ai-draft.txt";
 link.click();
+
 URL.revokeObjectURL(url);
-$("message").textContent="Download started.";
+message("Download started.");
 }
 
 function updateDashboard(){
-$("leadCount").textContent=leads.length;
+$("dashLeads").textContent=leads.length;
+$("dashContent").textContent=counts.content;
+$("dashSupport").textContent=counts.support;
+
 $("analyticsLeads").textContent=leads.length;
-$("contentCount").textContent=counts.content;
-$("supportCount").textContent=counts.support;
+$("analyticsContent").textContent=counts.content;
+$("analyticsSupport").textContent=counts.support;
+$("analyticsEmail").textContent=counts.email;
+
+$("activityOutput").textContent=
+`Total Leads: ${leads.length}
+Content Drafts: ${counts.content}
+Support Drafts: ${counts.support}
+Email Drafts: ${counts.email}`;
+
+const recent=$("recentTable");
+recent.replaceChildren();
+
+leads.slice(-5).reverse().forEach(lead=>{
+let row=document.createElement("tr");
+
+[lead.name,lead.email,lead.status].forEach(value=>{
+let cell=document.createElement("td");
+cell.textContent=value;
+row.appendChild(cell);
+});
+
+recent.appendChild(row);
+});
+}
+
+function exportLeads(){
+if(!leads.length){
+message("No leads available to export.");
+return;
+}
+
+const escapeCSV=value=>
+'"'+String(value).replace(/"/g,'""')+'"';
+
+let csv=[
+["Name","Email","Requirement","Status"],
+...leads.map(l=>[l.name,l.email,l.requirement,l.status])
+].map(row=>row.map(escapeCSV).join(",")).join("\n");
+
+let blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+let url=URL.createObjectURL(blob);
+let link=document.createElement("a");
+
+link.href=url;
+link.download="nexora-leads.csv";
+link.click();
+
+URL.revokeObjectURL(url);
+message("Lead export started.");
+}
+
+function clearData(){
+if(!confirm("Delete all NEXORA demo leads and activity counts?"))return;
+
+leads=[];
+counts={content:0,support:0,email:0};
+
+saveData();
+renderLeads();
+updateDashboard();
+message("Demo data cleared.");
 }
 
 renderLeads();
 updateDashboard();
 </script>
+
 </body>
   </html>
   
