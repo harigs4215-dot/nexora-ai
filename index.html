@@ -361,386 +361,480 @@ letter-spacing:.3px;}
 <footer>NEXORA AI © 2026 | Business Automation Platform 2.0</footer>
 
 <script>
+
+const API_URL = "https://nexora-ai-backend.harigs4215.workers.dev/api/generate";
+
 const $ = id => document.getElementById(id);
 
 let leads = JSON.parse(localStorage.getItem("nexoraLeads") || "[]");
-let counts = JSON.parse(localStorage.getItem("nexoraCounts") ||
-'{"content":0,"support":0,"email":0}');
+
+let counts = JSON.parse(
+  localStorage.getItem("nexoraCounts") ||
+  '{"content":0,"support":0,"email":0}'
+);
 
 counts.email = counts.email || 0;
+counts.content = counts.content || 0;
+counts.support = counts.support || 0;
 
-// Support older lead records
 leads = leads.map(l => ({
-...l,
-status:l.status || "New"
+  ...l,
+  status: l.status || "New"
 }));
 
-function saveData(){
-localStorage.setItem("nexoraLeads",JSON.stringify(leads));
-localStorage.setItem("nexoraCounts",JSON.stringify(counts));
+function saveData() {
+  localStorage.setItem("nexoraLeads", JSON.stringify(leads));
+  localStorage.setItem("nexoraCounts", JSON.stringify(counts));
 }
 
-function showPage(page){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(p =>
+    p.classList.remove("active")
+  );
 
-$(page).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b =>
+    b.classList.remove("active")
+  );
 
-const button=document.querySelector(`nav button[data-page="${page}"]`);
-if(button) button.classList.add("active");
+  const section = $(page);
 
-updateDashboard();
-window.scrollTo(0,0);
+  if (!section) return;
+
+  section.classList.add("active");
+
+  const button = document.querySelector(
+    `nav button[data-page="${page}"]`
+  );
+
+  if (button) button.classList.add("active");
+
+  updateDashboard();
+  window.scrollTo(0, 0);
 }
 
-document.querySelectorAll("nav button").forEach(btn=>{
-btn.addEventListener("click",()=>{
-showPage(btn.dataset.page);
+document.querySelectorAll("nav button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    showPage(btn.dataset.page);
+  });
 });
-});
 
-function message(text){
-$("message").textContent=text;
+function message(text) {
+  $("message").textContent = text;
 }
 
-function makeContent(){
-let name=$("contentName").value.trim();
-let topic=$("contentTopic").value.trim();
-let type=$("contentType").value;
+// REAL AI CONNECTION
+async function generateAI(task, prompt, button) {
+  const originalText = button.textContent;
 
-if(!name||!topic){
-message("Please complete all fields.");
-return;
+  button.disabled = true;
+  button.textContent = "Generating with AI...";
+
+  message("Connecting to NEXORA AI...");
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        task: task,
+        prompt: prompt
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success || !data.output) {
+      throw new Error(
+        data.error || "AI generation failed."
+      );
+    }
+
+    message("AI generated successfully!");
+
+    return data.output;
+
+  } catch (error) {
+    console.error("NEXORA AI Error:", error);
+
+    message(error.message || "Connection failed. Please try again.");
+
+    return null;
+
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
 }
 
-const templates={
-business:`ABOUT ${name.toUpperCase()}
+// CONTENT STUDIO
+async function makeContent() {
+  const name = $("contentName").value.trim();
+  const topic = $("contentTopic").value.trim();
+  const type = $("contentType").value;
+  const button = document.querySelector(
+    '#content button[onclick="makeContent()"]'
+  );
 
-${name} focuses on ${topic}.
+  if (!name || !topic) {
+    message("Please complete all fields.");
+    return;
+  }
 
-Our mission is to provide reliable solutions, quality services and meaningful customer experiences.
+  const task = type === "ad" ? "marketing" : "content";
 
-We value innovation, professionalism and customer satisfaction.`,
+  const prompt = `
+Create professional ${type} content.
 
-product:`PRODUCT DESCRIPTION: ${name}
+Business or Product Name: ${name}
 
+Requirements:
 ${topic}
 
-Discover a product designed to bring convenience, quality and value to your needs.
+Create original, engaging and useful content.
+Use professional formatting.
+Do not invent business facts.
+`;
 
-Contact our team to learn more.`,
+  const output = await generateAI(task, prompt, button);
 
-social:`✨ Discover ${name}!
+  if (!output) return;
 
-${topic}
+  $("contentOutput").textContent = output;
 
-Quality, innovation and value come together.
+  counts.content++;
+  saveData();
+  updateDashboard();
 
-Discover more today!
-
-#Business #Innovation #NEXORAAI`,
-
-email:`BUSINESS INTRODUCTION
-
-Dear Team,
-
-I would like to introduce ${name}.
-
-${topic}
-
-We would appreciate the opportunity to connect and explore potential collaboration.
-
-Best regards,
-${name}`,
-
-ad:`DISCOVER ${name.toUpperCase()}!
-
-${topic}
-
-Explore our solutions and discover how we can help your business.
-
-Contact us today!`
-};
-
-$("contentOutput").textContent=templates[type];
-
-counts.content++;
-saveData();
-message("Draft created. Review before publishing.");
-updateDashboard();
+  message("AI content created successfully!");
 }
 
-function makeSupport(){
-let name=$("customerName").value.trim();
-let business=$("supportBusiness").value.trim();
-let query=$("customerQuery").value.trim();
-let type=$("supportType").value;
+// CUSTOMER SUPPORT
+async function makeSupport() {
+  const name = $("customerName").value.trim();
+  const business = $("supportBusiness").value.trim();
+  const query = $("customerQuery").value.trim();
+  const type = $("supportType").value;
 
-if(!name||!business||!query){
-message("Complete all customer fields.");
-return;
+  const button = document.querySelector(
+    '#support button[onclick="makeSupport()"]'
+  );
+
+  if (!name || !business || !query) {
+    message("Complete all customer fields.");
+    return;
+  }
+
+  const prompt = `
+Prepare a professional customer support reply.
+
+Customer Name: ${name}
+Business Name: ${business}
+Inquiry Type: ${type}
+Customer Message: ${query}
+
+Write a polite, helpful and professional reply.
+Do not claim that refunds, orders or other actions are completed.
+`;
+
+  const output = await generateAI("support", prompt, button);
+
+  if (!output) return;
+
+  $("supportOutput").textContent = output;
+
+  counts.support++;
+  saveData();
+  updateDashboard();
+
+  message("AI customer reply created!");
 }
 
-const opening={
-general:"Thank you for contacting us.",
-order:"Thank you for your order inquiry.",
-complaint:"We are sorry to hear about your experience.",
-thanks:"Thank you for your kind message."
-};
+// LEAD MANAGEMENT
+function addLead() {
+  const name = $("leadName").value.trim();
+  const email = $("leadEmail").value.trim();
+  const requirement = $("leadRequirement").value.trim();
 
-$("supportOutput").textContent=
-`Hello ${name},
+  if (!name || !email || !requirement ||
+      !$("leadEmail").checkValidity()) {
+    message("Enter a valid name, email and requirement.");
+    return;
+  }
 
-${opening[type]}
+  leads.push({
+    name,
+    email,
+    requirement,
+    status: "New"
+  });
 
-Regarding your message: "${query}"
+  saveData();
 
-Our ${business} team will review your inquiry and follow up with the appropriate information.
+  $("leadName").value = "";
+  $("leadEmail").value = "";
+  $("leadRequirement").value = "";
 
-Best regards,
-${business} Support Team`;
+  renderLeads();
+  updateDashboard();
 
-counts.support++;
-saveData();
-message("Support draft created. Review before sending.");
-updateDashboard();
+  message("Lead saved successfully.");
 }
 
-function addLead(){
-let name=$("leadName").value.trim();
-let email=$("leadEmail").value.trim();
-let requirement=$("leadRequirement").value.trim();
+function deleteLead(index) {
+  if (!confirm("Delete this lead?")) return;
 
-if(!name||!email||!requirement||!$("leadEmail").checkValidity()){
-message("Enter a valid name, email and requirement.");
-return;
+  leads.splice(index, 1);
+
+  saveData();
+  renderLeads();
+  updateDashboard();
+
+  message("Lead deleted.");
 }
 
-leads.push({
-name,email,requirement,status:"New"
-});
+function changeStatus(index, value) {
+  leads[index].status = value;
 
-saveData();
+  saveData();
+  renderLeads();
+  updateDashboard();
 
-$("leadName").value="";
-$("leadEmail").value="";
-$("leadRequirement").value="";
-
-renderLeads();
-updateDashboard();
-message("Lead saved successfully.");
+  message("Lead status updated.");
 }
 
-function deleteLead(index){
-if(!confirm("Delete this lead?"))return;
+function renderLeads() {
+  const table = $("leadTable");
+  table.replaceChildren();
 
-leads.splice(index,1);
-saveData();
-renderLeads();
-updateDashboard();
-message("Lead deleted.");
+  const search = $("leadSearch").value.toLowerCase();
+
+  leads.forEach((lead, index) => {
+    if (
+      ![lead.name, lead.email, lead.requirement]
+        .join(" ")
+        .toLowerCase()
+        .includes(search)
+    ) return;
+
+    const row = document.createElement("tr");
+
+    [lead.name, lead.email, lead.requirement].forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+
+    const statusCell = document.createElement("td");
+    const select = document.createElement("select");
+
+    ["New", "Contacted", "Qualified", "Converted", "Closed"]
+      .forEach(status => {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        select.appendChild(option);
+      });
+
+    select.value = lead.status;
+
+    select.addEventListener("change", e => {
+      changeStatus(index, e.target.value);
+    });
+
+    statusCell.appendChild(select);
+    row.appendChild(statusCell);
+
+    const action = document.createElement("td");
+    const btn = document.createElement("button");
+
+    btn.className = "danger";
+    btn.textContent = "Delete";
+    btn.onclick = () => deleteLead(index);
+
+    action.appendChild(btn);
+    row.appendChild(action);
+
+    table.appendChild(row);
+  });
 }
 
-function changeStatus(index,value){
-leads[index].status=value;
-saveData();
-renderLeads();
-updateDashboard();
-message("Lead status updated.");
+// EMAIL ASSISTANT
+async function makeEmail() {
+  const recipient = $("recipient").value.trim();
+  const sender = $("sender").value.trim();
+  const details = $("emailDetails").value.trim();
+  const purpose = $("emailPurpose").value;
+
+  const button = document.querySelector(
+    '#email button[onclick="makeEmail()"]'
+  );
+
+  if (!recipient || !sender || !details) {
+    message("Complete all email fields.");
+    return;
+  }
+
+  const prompt = `
+Write a professional business email.
+
+Recipient: ${recipient}
+Sender Business: ${sender}
+Purpose: ${purpose}
+Additional Details: ${details}
+
+Include:
+1. Suitable subject
+2. Professional greeting
+3. Clear email body
+4. Professional closing
+
+Make the email ready for review and editing.
+`;
+
+  const output = await generateAI("email", prompt, button);
+
+  if (!output) return;
+
+  $("emailOutput").textContent = output;
+
+  counts.email++;
+  saveData();
+  updateDashboard();
+
+  message("AI email draft created!");
 }
 
-function renderLeads(){
-const table=$("leadTable");
-table.replaceChildren();
+// COPY OUTPUT
+function copyOutput(id) {
+  const text = $(id).textContent;
 
-let search=$("leadSearch").value.toLowerCase();
+  if (text.includes("will appear here")) {
+    message("Generate content first.");
+    return;
+  }
 
-leads.forEach((lead,index)=>{
-if(![lead.name,lead.email,lead.requirement]
-.join(" ").toLowerCase().includes(search))return;
-
-let row=document.createElement("tr");
-
-[lead.name,lead.email,lead.requirement].forEach(value=>{
-let cell=document.createElement("td");
-cell.textContent=value;
-row.appendChild(cell);
-});
-
-let statusCell=document.createElement("td");
-let select=document.createElement("select");
-
-["New","Contacted","Qualified","Converted","Closed"].forEach(status=>{
-let option=document.createElement("option");
-option.value=status;
-option.textContent=status;
-select.appendChild(option);
-});
-
-select.value=lead.status;
-select.addEventListener("change",e=>changeStatus(index,e.target.value));
-statusCell.appendChild(select);
-row.appendChild(statusCell);
-
-let action=document.createElement("td");
-let btn=document.createElement("button");
-btn.className="danger";
-btn.textContent="Delete";
-btn.onclick=()=>deleteLead(index);
-action.appendChild(btn);
-row.appendChild(action);
-
-table.appendChild(row);
-});
+  navigator.clipboard.writeText(text)
+    .then(() => message("Copied successfully."))
+    .catch(() => message("Copy unavailable. Copy manually."));
 }
 
-function makeEmail(){
-let recipient=$("recipient").value.trim();
-let sender=$("sender").value.trim();
-let details=$("emailDetails").value.trim();
-let purpose=$("emailPurpose").value;
+// DOWNLOAD OUTPUT
+function downloadOutput(id) {
+  const text = $(id).textContent;
 
-if(!recipient||!sender||!details){
-message("Complete all email fields.");
-return;
+  if (text.includes("will appear here")) {
+    message("Generate content first.");
+    return;
+  }
+
+  const blob = new Blob([text], {
+    type: "text/plain;charset=utf-8"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "nexora-ai-draft.txt";
+  link.click();
+
+  URL.revokeObjectURL(url);
+
+  message("Download started.");
 }
 
-const subjects={
-meeting:"Meeting Request",
-followup:"Follow-up",
-business:"Business Introduction",
-thankyou:"Thank You"
-};
+// DASHBOARD AND ANALYTICS
+function updateDashboard() {
+  $("dashLeads").textContent = leads.length;
+  $("dashContent").textContent = counts.content;
+  $("dashSupport").textContent = counts.support;
 
-$("emailOutput").textContent=
-`SUBJECT: ${subjects[purpose]} – ${sender}
+  $("analyticsLeads").textContent = leads.length;
+  $("analyticsContent").textContent = counts.content;
+  $("analyticsSupport").textContent = counts.support;
+  $("analyticsEmail").textContent = counts.email;
 
-Dear ${recipient},
-
-${details}
-
-Thank you for your time and consideration.
-
-Best regards,
-${sender}`;
-
-counts.email++;
-saveData();
-message("Email draft created. Review before sending.");
-updateDashboard();
-}
-
-function copyOutput(id){
-let text=$(id).textContent;
-
-if(text.includes("will appear here")){
-message("Generate content first.");
-return;
-}
-
-if(navigator.clipboard){
-navigator.clipboard.writeText(text).then(()=>{
-message("Copied successfully.");
-}).catch(()=>{
-message("Copy unavailable. Select and copy manually.");
-});
-}else{
-message("Select and copy the text manually.");
-}
-}
-
-function downloadOutput(id){
-let text=$(id).textContent;
-
-if(text.includes("will appear here")){
-message("Generate content first.");
-return;
-}
-
-let blob=new Blob([text],{type:"text/plain;charset=utf-8"});
-let url=URL.createObjectURL(blob);
-let link=document.createElement("a");
-
-link.href=url;
-link.download="nexora-ai-draft.txt";
-link.click();
-
-URL.revokeObjectURL(url);
-message("Download started.");
-}
-
-function updateDashboard(){
-$("dashLeads").textContent=leads.length;
-$("dashContent").textContent=counts.content;
-$("dashSupport").textContent=counts.support;
-
-$("analyticsLeads").textContent=leads.length;
-$("analyticsContent").textContent=counts.content;
-$("analyticsSupport").textContent=counts.support;
-$("analyticsEmail").textContent=counts.email;
-
-$("activityOutput").textContent=
+  $("activityOutput").textContent =
 `Total Leads: ${leads.length}
 Content Drafts: ${counts.content}
 Support Drafts: ${counts.support}
 Email Drafts: ${counts.email}`;
 
-const recent=$("recentTable");
-recent.replaceChildren();
+  const recent = $("recentTable");
+  recent.replaceChildren();
 
-leads.slice(-5).reverse().forEach(lead=>{
-let row=document.createElement("tr");
+  leads.slice(-5).reverse().forEach(lead => {
+    const row = document.createElement("tr");
 
-[lead.name,lead.email,lead.status].forEach(value=>{
-let cell=document.createElement("td");
-cell.textContent=value;
-row.appendChild(cell);
-});
+    [lead.name, lead.email, lead.status].forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
 
-recent.appendChild(row);
-});
+    recent.appendChild(row);
+  });
 }
 
-function exportLeads(){
-if(!leads.length){
-message("No leads available to export.");
-return;
+// EXPORT LEADS
+function exportLeads() {
+  if (!leads.length) {
+    message("No leads available to export.");
+    return;
+  }
+
+  const escapeCSV = value =>
+    '"' + String(value).replace(/"/g, '""') + '"';
+
+  const csv = [
+    ["Name", "Email", "Requirement", "Status"],
+    ...leads.map(l => [
+      l.name, l.email, l.requirement, l.status
+    ])
+  ].map(row => row.map(escapeCSV).join(",")).join("\n");
+
+  const blob = new Blob(["\uFEFF" + csv], {
+    type: "text/csv;charset=utf-8"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "nexora-leads.csv";
+  link.click();
+
+  URL.revokeObjectURL(url);
+
+  message("Lead export started.");
 }
 
-const escapeCSV=value=>
-'"'+String(value).replace(/"/g,'""')+'"';
+// CLEAR DATA
+function clearData() {
+  if (!confirm("Delete all NEXORA demo leads and activity counts?")) {
+    return;
+  }
 
-let csv=[
-["Name","Email","Requirement","Status"],
-...leads.map(l=>[l.name,l.email,l.requirement,l.status])
-].map(row=>row.map(escapeCSV).join(",")).join("\n");
+  leads = [];
+  counts = {
+    content: 0,
+    support: 0,
+    email: 0
+  };
 
-let blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
-let url=URL.createObjectURL(blob);
-let link=document.createElement("a");
+  saveData();
+  renderLeads();
+  updateDashboard();
 
-link.href=url;
-link.download="nexora-leads.csv";
-link.click();
-
-URL.revokeObjectURL(url);
-message("Lead export started.");
+  message("Demo data cleared.");
 }
 
-function clearData(){
-if(!confirm("Delete all NEXORA demo leads and activity counts?"))return;
-
-leads=[];
-counts={content:0,support:0,email:0};
-
-saveData();
+// INITIALIZE
 renderLeads();
 updateDashboard();
-message("Demo data cleared.");
-}
-
-renderLeads();
-updateDashboard();
+  
 </script>
 
 </body>
