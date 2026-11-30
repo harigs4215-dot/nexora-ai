@@ -76,6 +76,8 @@ h1{font-size:23px}
 header{padding:0 14px}
 .quick{grid-template-columns:1fr}
 }
+.welcome{display:flex;align-items:center;justify-content:space-between
+gap:12px;flex-wrap:wrap;margin-bottom:20px;}.welcome h1{font-size:27px; }
 </style>
 </head>
 
@@ -108,8 +110,13 @@ header{padding:0 14px}
 
 <!-- DASHBOARD -->
 <section class="page active" id="dashboard">
-<h1>Business Dashboard</h1>
-<p class="sub">Welcome to your NEXORA AI business workspace.</p>
+<div class="welcome">
+  <div>
+    <h1>Welcome to NEXORA AI 👋</h1>
+    <p class="sub">Your intelligent business automation workspace.</p>
+  </div>
+  <span class="badge">PLATFORM 3.0</span>
+</div>
 
 <div class="grid">
 <div class="card"><strong id="dashLeads">0</strong><span class="small">Total Leads</span></div>
