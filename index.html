@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NEXORA AI - Business content assistant">
+<title>NEXORA AI | Business Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1c;color:#eef3ff;font-family:Arial,sans-serif}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;background:#101a2e;border-bottom:1px solid #26344e}
+.logo{font-size:25px;font-weight:bold;color:#79aaff}
+.status{font-size:12px;color:#72e5b0}
+main{max-width:1100px;margin:auto;padding:35px 20px}
+.welcome{margin-bottom:30px}
+h1{font-size:32px;margin-bottom:8px}
+.sub{color:#9baac3;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
+.stat,.panel{background:#121e34;border:1px solid #263957;border-radius:14px;padding:20px}
+.stat strong{font-size:24px;color:#83adff;display:block;margin-bottom:8px}
+.stat span{font-size:13px;color:#aab7ce}
+.layout{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
+h2{font-size:19px;margin-top:0}
+label{display:block;font-size:13px;margin:17px 0 8px;color:#c5d2e8}
+input,select,textarea{width:100%;padding:13px;background:#091326;color:white;border:1px solid #354969;border-radius:8px;font-size:14px}
+textarea{height:125px;resize:vertical}
+button{padding:13px 17px;border:0;border-radius:8px;background:#367bfa;color:white;font-weight:bold;cursor:pointer}
+button:hover{opacity:.85}
+.generate{width:100%;margin-top:17px}
+.output{min-height:190px;white-space:pre-wrap;line-height:1.7;color:#d9e6ff;background:#091326;border:1px solid #354969;padding:15px;border-radius:9px;font-size:14px}
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions button{flex:1}
+.secondary{background:#263b5e}
+.note{font-size:12px;color:#8f9eb6;line-height:1.6}
+footer{text-align:center;padding:30px;color:#8391aa;font-size:12px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr}h1{font-size:27px}header{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">NEXORA AI</div>
+  <div class="status">● STARTER VERSION</div>
+</header>
+<main>
+  <section class="welcome">
+    <p class="status">BUSINESS WORKSPACE</p>
+    <h1>Welcome to NEXORA AI</h1>
+    <p class="sub">Your smart workspace for professional business content creation.</p>
+  </section>
+  <div class="stats">
+    <div class="stat"><strong>04</strong><span>Content tools</span></div>
+    <div class="stat"><strong>24/7</strong><span>Workspace access</span></div>
+    <div class="stat"><strong>FREE</strong><span>Starter version</span></div>
+  </div>
+  <div class="layout">
+    <section class="panel">
+      <h2>Content Generator</h2>
+      <p class="sub">Create a first draft for your business content.</p>
+      <label for="tool">Choose your tool</label>
+      <select id="tool">
+        <option value="business">Business Description</option>
+        <option value="product">Product Description</option>
+        <option value="email">Professional Email</option>
+        <option value="social">Social Media Caption</option>
+      </select>
+      <label for="name">Business or product name</label>
+      <input id="name" placeholder="Example: Nexora Digital Solutions">
+      <label for="topic">Describe your requirements</label>
+      <textarea id="topic" placeholder="Enter your business, product details or topic..."></textarea>
+      <button class="generate" id="generateBtn">Generate Content →</button>
+      <p class="note">This starter version uses built-in templates, not a live AI model.</p>
+    </section>
+    <section class="panel">
+      <h2>Your Generated Content</h2>
+      <p class="sub">Your result will appear below.</p>
+      <div class="output" id="output" aria-live="polite">Your generated content will appear here...</div>
+      <div class="actions">
+        <button id="copyBtn">Copy</button>
+        <button class="secondary" id="downloadBtn">Download</button>
+      </div>
+      <p id="message" class="note" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+<footer>NEXORA AI © 2026 | Business Assistant Platform</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+
+function generate() {
+  const tool = $("tool").value;
+  const name = $("name").value.trim();
+  const topic = $("topic").value.trim();
+  if (!name || !topic) {
+    $("message").textContent = "Please complete both fields.";
+    return;
+  }
+
+  const safeName = name.toUpperCase();
+  const templates = {
+    business: `ABOUT ${safeName}\n\n${name} focuses on ${topic}.\n\nOur mission is to deliver reliable solutions, quality services and meaningful customer experiences. We aim to build lasting relationships through innovation and professionalism.`,
+    product: `PRODUCT DESCRIPTION\n\n${name}\n\n${topic}\n\nDiscover a solution designed to deliver convenience, quality and value. Explore its features and find the right solution for your needs.\n\nContact us to learn more.`,
+    email: `SUBJECT: Business Enquiry – ${name}\n\nDear Team,\n\nI am reaching out regarding ${name}.\n\n${topic}\n\nI would appreciate the opportunity to discuss this further. Please let me know a suitable time.\n\nThank you for your consideration.\n\nBest regards,\n${name}`,
+    social: `✨ Discover ${name}!\n\n${topic}\n\nQuality, innovation and value come together. Discover more today!\n\n#Business #Innovation #NEXORAAI`
+  };
+  $("output").textContent = templates[tool];
+  $("message").textContent = "Draft generated. Please review and edit before using.";
+}
+
+async function copyText() {
+  const content = $("output").textContent;
+  if (content === "Your generated content will appear here...") {
+    $("message").textContent = "Generate content first.";
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(content);
+    $("message").textContent = "Copied successfully.";
+  } catch (error) {
+    $("message").textContent = "Copy is unavailable in this browser. Select the text and copy it manually.";
+  }
+}
+
+function downloadText() {
+  const content = $("output").textContent;
+  if (content === "Your generated content will appear here...") {
+    $("message").textContent = "Generate content first.";
+    return;
+  }
+  const blob = new Blob([content], {type: "text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "nexora-ai-content.txt";
+  link.click();
+  URL.revokeObjectURL(url);
+  $("message").textContent = "Download started.";
+}
+
+$("generateBtn").addEventListener("click", generate);
+$("copyBtn").addEventListener("click", copyText);
+$("downloadBtn").addEventListener("click", downloadText);
+</script>
+</body>
+</html>
