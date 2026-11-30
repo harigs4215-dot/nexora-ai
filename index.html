@@ -752,6 +752,7 @@ function copyOutput(id) {
 }
 
 // DOWNLOAD OUTPUT
+
 function downloadOutput(id) {
   const text = $(id).textContent;
 
@@ -768,14 +769,14 @@ function downloadOutput(id) {
   const link = document.createElement("a");
 
   link.href = url;
-  link.download = "nexora-ai-draft.txt";
+  link.download = id + "-draft.txt";
   link.click();
 
   URL.revokeObjectURL(url);
 
-  message("Download started.");
-}
-
+  message("Draft downloaded successfully.");
+  }
+  
 // DASHBOARD AND ANALYTICS
 function updateDashboard() {
   $("dashLeads").textContent = leads.length;
