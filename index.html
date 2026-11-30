@@ -477,10 +477,10 @@ async function makeContent() {
     '#content button[onclick="makeContent()"]'
   );
 
-  if (!name || !topic) {
-    message("Please complete all fields.");
-    return;
-  }
+if (!name || !topic) {
+  message("Please enter Business Name and Content Requirements.");
+  return;
+}
 
   const task = type === "ad" ? "marketing" : "content";
 
